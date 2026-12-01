@@ -36,12 +36,12 @@ Recordings will be made available **after** the lectures.
 
 ## Lectures
 
-| #   | Title                                                                                         | Lab          |
-| --- | --------------------------------------------------------------------------------------------- | ------------ |
-| 1   | [Building blocks](https://github.com/fglmtt/blockchain/blob/main/lectures/building-blocks.md) |              |
-| 2   | [Bitcoin](https://github.com/fglmtt/blockchain/blob/main/lectures/bitcoin.md)                 |              |
-| 3   | [Beyond Bitcoin](https://github.com/fglmtt/blockchain/blob/main/lectures/beyond-bitcoin.md)   |              |
-| 4   | [Hands-on](https://github.com/fglmtt/blockchain/blob/main/lectures/hands-on.md)               | $\checkmark$ |
+| #   | Title                                | Lab          |
+| --- | ------------------------------------ | ------------ |
+| 1   | [[building-blocks\|Building blocks]] |              |
+| 2   | [[bitcoin\|Bitcoin]]                 |              |
+| 3   | [[beyond-bitcoin\|Beyond Bitcoin]]   |              |
+| 4   | [[hands-on\|Hands-on]]               | $\checkmark$ |
 
 ## Credits
 

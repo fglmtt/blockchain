@@ -2,33 +2,33 @@
 
 ## Table of contents
 
-- [1. Ledger of transactions](#1-ledger-of-transactions)
-    - [1.1. Account-based ledger](#11-account-based-ledger)
-    - [1.2. Transaction-based ledger](#12-transaction-based-ledger)
-    - [1.3. Bitcoin's ledger](#13-bitcoins-ledger)
-- [2. The Bitcoin network](#2-the-bitcoin-network)
-    - [2.1. Gossip protocol](#21-gossip-protocol)
-    - [2.2. Simplified consensus](#22-simplified-consensus)
-- [3. Attacks](#3-attacks)
-    - [3.1. Stealing coins](#31-stealing-coins)
-    - [3.2. Leaving transactions out](#32-leaving-transactions-out)
-    - [3.3. Double spending](#33-double-spending)
-    - [3.4. Who has authority?](#34-who-has-authority)
-- [4. Incentives](#4-incentives)
-    - [4.1. Honesty is problematic](#41-honesty-is-problematic)
-    - [4.2. Block reward](#42-block-reward)
-    - [4.3. Transaction fees](#43-transaction-fees)
-- [5. Proof of work](#5-proof-of-work)
-    - [5.1. Hash puzzles](#51-hash-puzzles)
-    - [5.2. Mining](#52-mining)
-    - [5.3. Alternatives](#53-alternatives)
-- [Glossary](#glossary)
-- [Bibliography](#bibliography)
-- [Licenses](#licenses)
+- [[#1. Ledger of transactions]]
+    - [[#1.1. Account-based ledger]]
+    - [[#1.2. Transaction-based ledger]]
+    - [[#1.3. Bitcoin's ledger]]
+- [[#2. The Bitcoin network]]
+    - [[#2.1. Gossip protocol]]
+    - [[#2.2. Simplified consensus]]
+- [[#3. Attacks]]
+    - [[#3.1. Stealing coins]]
+    - [[#3.2. Leaving transactions out]]
+    - [[#3.3. Double spending]]
+    - [[#3.4. Who has authority?]]
+- [[#4. Incentives]]
+    - [[#4.1. Honesty is problematic]]
+    - [[#4.2. Block reward]]
+    - [[#4.3. Transaction fees]]
+- [[#5. Proof of work]]
+    - [[#5.1. Hash puzzles]]
+    - [[#5.2. Mining]]
+    - [[#5.3. Alternatives]]
+- [[#Glossary]]
+- [[#Bibliography]]
+- [[#Licenses]]
 
 ## 1. Ledger of transactions
 
-A [ledger](building-blocks.md#11-ledgers) is a place to record all the transactions that happen in a system.
+A [[building-blocks#1.1. Ledgers|ledger]] is a place to record all the transactions that happen in a system.
 
 > [!info] Account-based ledger
 > Every transaction moves coins from one account to another. Ethereum is an example.
@@ -41,7 +41,7 @@ A [ledger](building-blocks.md#11-ledgers) is a place to record all the transacti
 > [!example]
 > Alice wants to transfer 15 coins to David.
 
-![Account-based ledger](images/account-ledger.drawio.svg)
+![[account-ledger.drawio.svg]]
 
 > [!question] Does Alice have the 15 coins that she is trying to transfer to David?
 
@@ -60,7 +60,7 @@ To find out, we can
 > [!example]
 > Alice owns 25 coins and wants to pay 17 coins to Bob.
 
-![Transaction-based ledger](images/transaction-ledger-1.drawio.svg)
+![[transaction-ledger-1.drawio.svg]]
 
 where
 
@@ -74,7 +74,7 @@ Alice has to send coins to herself because there are no accounts here, so a tran
 > [!example]
 > Then, Alice wants to pay 6 coins to David.
 
-![Transaction-based ledger with a new transaction](images/transaction-ledger-2.drawio.svg)
+![[transaction-ledger-2.drawio.svg]]
 
 > [!question] Is transaction 3 valid?
 
@@ -91,7 +91,7 @@ Alice has to send coins to herself because there are no accounts here, so a tran
 > [!example]
 > Finally, David and Alice want to pay 8 coins to Carol together.
 
-![Joint payment](images/transaction-ledger-3.drawio.svg)
+![[transaction-ledger-3.drawio.svg]]
 
 where
 
@@ -102,9 +102,9 @@ This is called a joint payment.
 
 ### 1.3. Bitcoin's ledger
 
-Bitcoin's ledger of transactions is a [hash chain of blocks](building-blocks.md#31-tamper-evident-logs), with a [Merkle tree](building-blocks.md#32-merkle-trees) of transactions in each block
+Bitcoin's ledger of transactions is a [[building-blocks#3.1. Tamper-evident logs|hash chain of blocks]], with a [[building-blocks#3.2. Merkle trees|Merkle tree]] of transactions in each block
 
-![Bitcoin's ledger of transactions](images/block-chain.drawio.svg)
+![[block-chain.drawio.svg]]
 
 > [!question] Why bundle transactions together?
 
@@ -120,7 +120,7 @@ Bitcoin's ledger of transactions is a [hash chain of blocks](building-blocks.md#
 
 The Bitcoin network is a peer-to-peer overlay network on the Internet
 
-![Bitcoin network](images/bitcoin-network.drawio.svg)
+![[bitcoin-network.drawio.svg]]
 
 ---
 
@@ -130,7 +130,7 @@ In the Bitcoin network
 - All nodes are equal (peer-to-peer)
 - New nodes can join at any time
 
-The nodes maintain the ledger of transactions. Every node keeps a copy of the ledger, so the nodes must [agree](building-blocks.md#5-consensus) on which blocks of transactions to append to it (see [§1.3](#13-bitcoins-ledger)).
+The nodes maintain the ledger of transactions. Every node keeps a copy of the ledger, so the nodes must [[building-blocks#5. Consensus|agree]] on which blocks of transactions to append to it (see [[#1.3. Bitcoin's ledger|§1.3]]).
 
 ### 2.1. Gossip protocol
 
@@ -146,13 +146,13 @@ When they want to publish a transaction, they submit it to a node. Then, the tra
 > [!example]
 > Alice wants to pay 17 coins to Bob. She submits the transaction to node 3.
 
-![A new transaction](images/gossip-1.drawio.svg)
+![[gossip-1.drawio.svg]]
 
 ---
 
 Node 3 broadcasts the transaction to its neighbors, nodes 1 and 4.
 
-![Node 3 broadcasts the transaction](images/gossip-2.drawio.svg)
+![[gossip-2.drawio.svg]]
 
 Nodes 1 and 4 add the transaction to their pool of pending transactions, that is, the list of transactions that a node has heard about, but that have not been put into the ledger yet.
 
@@ -160,7 +160,7 @@ Nodes 1 and 4 add the transaction to their pool of pending transactions, that is
 
 The flooding eventually stops when every node has heard about the new transaction.
 
-![Every node has heard about the transaction](images/gossip-3.drawio.svg)
+![[gossip-3.drawio.svg]]
 
 ### 2.2. Simplified consensus
 
@@ -172,7 +172,7 @@ The consensus protocol of Bitcoin works as follows (simplified version)
 4. The other nodes accept that block if all the transactions in it are valid
     - No double spending
     - Valid signatures
-5. Nodes express acceptance of the block by including its hash in the next block (see [§1.3](#13-bitcoins-ledger))
+5. Nodes express acceptance of the block by including its hash in the next block (see [[#1.3. Bitcoin's ledger|§1.3]])
 
 ## 3. Attacks
 
@@ -181,16 +181,16 @@ The consensus protocol of Bitcoin works as follows (simplified version)
 > [!example]
 > Alice runs node 3, which is malicious. Alice creates a transaction that sends 10 coins from Bob to herself, and signs it herself. Node 3 accepts the transaction, even though the signature is not valid, and broadcasts it to its neighbors, nodes 1 and 4.
 
-![A malicious node broadcasts an invalid transaction](images/malicious-node-1.drawio.svg)
+![[malicious-node-1.drawio.svg]]
 
 > [!question] Can Alice steal coins from Bob?
 
 ---
 
 > [!success] No, as long as the cryptography is solid
-> Only Bob can [sign](building-blocks.md#4-digital-signatures) a transaction that spends coins owned by Bob. The signature is not valid, so nodes 1 and 4 do not forward the transaction.
+> Only Bob can [[building-blocks#4. Digital signatures|sign]] a transaction that spends coins owned by Bob. The signature is not valid, so nodes 1 and 4 do not forward the transaction.
 
-![Nodes 1 and 4 do not forward the invalid transaction](images/malicious-node-2.drawio.svg)
+![[malicious-node-2.drawio.svg]]
 
 ### 3.2. Leaving transactions out
 
@@ -208,21 +208,21 @@ The consensus protocol of Bitcoin works as follows (simplified version)
 > [!success] Bob just waits for the next block
 > The transaction stays in the pool of pending transactions of the other nodes. Sooner or later, an honest node proposes a block that includes it.
 
-![An honest node puts the transaction into a later block](images/malicious-block.drawio.svg)
+![[malicious-block.drawio.svg]]
 
 ### 3.3. Double spending
 
 > [!example]
 > Bob sells software online and accepts payments in coins. Alice buys software from Bob for 10 coins. She submits the transaction to a node, an honest node puts it into a block, and that block gets into the ledger.
 
-![An honest node puts the transaction into a block](images/double-spending-1.drawio.svg)
+![[double-spending-1.drawio.svg]]
 
 ---
 
 > [!example]
 > Then, Bob sees the payment and naively lets Alice download the software.
 
-If the next block happens to be proposed by Alice, she can attempt a [double-spending](building-blocks.md#13-the-double-spending-problem) attack
+If the next block happens to be proposed by Alice, she can attempt a [[building-blocks#1.3. The double-spending problem|double-spending]] attack
 
 1. Create a new transaction that sends the same 10 coins to $PK_{Alice'}$, another public key that she owns
 2. Put the new transaction into the block she proposes
@@ -230,7 +230,7 @@ If the next block happens to be proposed by Alice, she can attempt a [double-spe
 
 ---
 
-![Alice tries to double spend the coins](images/double-spending-2.drawio.svg)
+![[double-spending-2.drawio.svg]]
 
 ---
 
@@ -249,21 +249,21 @@ This depends on how honest nodes behave
 > [!example]
 > Then, the next node extends the "wrong" chain (the one with the transaction to $PK_{Alice'}$) because the node heard about that block first (heuristic).
 
-![The next node extends the wrong chain](images/double-spending-3.drawio.svg)
+![[double-spending-3.drawio.svg]]
 
 ---
 
 > [!example]
 > Then, the next node extends the "wrong" chain again, which is now the longest chain (policy).
 
-![The wrong chain is the longest one](images/double-spending-4.drawio.svg)
+![[double-spending-4.drawio.svg]]
 
 ---
 
 > [!example]
 > Honest nodes keep extending the longest chain, so the faded block becomes a stale block. The transactions in that block are not part of the ledger: they are treated as if they never happened. In the end, Alice got the software for free.
 
-![A successful double-spending attack](images/double-spending-5.drawio.svg)
+![[double-spending-5.drawio.svg]]
 
 > [!question] How can Bob protect himself?
 
@@ -271,7 +271,7 @@ This depends on how honest nodes behave
 
 Bob can wait until the transaction gets enough confirmations
 
-![Confirmations](images/confirmations.drawio.svg)
+![[confirmations.drawio.svg]]
 
 where
 
@@ -296,7 +296,7 @@ No single node has authority over which transactions are valid. Instead,
 
 ### 4.1. Honesty is problematic
 
-![A malicious block](images/penalize.drawio.svg)
+![[penalize.drawio.svg]]
 
 > [!question] Can we penalize the node that proposed the dashed block?
 
@@ -305,11 +305,11 @@ No single node has authority over which transactions are valid. Instead,
 > [!failure] No, nodes do not have real identities
 > Anyone can create a new public key at any time. The Bitcoin protocol does not check who is behind it, although others may sometimes find out (pseudonymity).
 >
-> Also, the protocol cannot take coins away from a public key: only the owner of the secret key can sign a transaction that spends them (see [§3.1](#31-stealing-coins)).
+> Also, the protocol cannot take coins away from a public key: only the owner of the secret key can sign a transaction that spends them (see [[#3.1. Stealing coins|§3.1]]).
 
 ---
 
-![Blocks in the long-term consensus chain](images/reward.drawio.svg)
+![[reward.drawio.svg]]
 
 > [!question] Can we reward the nodes that contributed to the dashed chain?
 
@@ -326,7 +326,7 @@ No single node has authority over which transactions are valid. Instead,
 
 The creator of a block includes a coinbase transaction (aka coin-creation transaction) in the block, which sends new coins to the creator
 
-![Coinbase transaction](images/coinbase-transaction.drawio.svg)
+![[coinbase-transaction.drawio.svg]]
 
 The creator actually gets the reward only if the block ends up in the long-term consensus chain. Otherwise, the block is a stale block, so the coinbase transaction is not part of the ledger and the creator gets nothing.
 
@@ -334,7 +334,7 @@ The creator actually gets the reward only if the block ends up in the long-term 
 
 The block reward halves roughly every 4 years, that is, every 210,000 blocks
 
-![Block reward halving](images/block-reward.drawio.svg)
+![[block-reward.drawio.svg]]
 
 The last halving happened in April 2024, at block 840,000. Since then, the creator of a block gets 3.125 BTC. The next halving is expected in 2028, at block 1,050,000.
 
@@ -342,7 +342,7 @@ The last halving happened in April 2024, at block 840,000. Since then, the creat
 
 As a result, the supply of bitcoins is finite: it gets closer and closer to 21 million. New bitcoins will keep being created, in smaller and smaller amounts, until around 2140.
 
-![Controlled supply](images/controlled-supply.drawio.svg)
+![[controlled-supply.drawio.svg]]
 
 ### 4.3. Transaction fees
 
@@ -355,7 +355,7 @@ Transaction fees are voluntary, like a tip.
 
 ## 5. Proof of work
 
-In the simplified consensus protocol (see [§2.2](#22-simplified-consensus)), a random node proposes the next block in each round (step 3). However, in Bitcoin
+In the simplified consensus protocol (see [[#2.2. Simplified consensus|§2.2]]), a random node proposes the next block in each round (step 3). However, in Bitcoin
 
 - There is no central authority
 - Anyone can participate
@@ -370,7 +370,7 @@ In the simplified consensus protocol (see [§2.2](#22-simplified-consensus)), a 
 >
 > Even if the nodes could agree on a random choice among themselves, it would still be a bad design choice.
 >
-> An attacker can participate in the system with many identities to be picked more often ([Sybil attack](building-blocks.md#42-sybil-attacks)).
+> An attacker can participate in the system with many identities to be picked more often ([[building-blocks#4.2. Sybil attacks|Sybil attack]]).
 
 ---
 
@@ -387,7 +387,7 @@ In the simplified consensus protocol (see [§2.2](#22-simplified-consensus)), a 
 
 To create a block, a node must find a nonce such that $H(nonce \mid prev \mid TX_1 \mid \dots \mid TX_N)$ falls within the target space
 
-![Hash puzzle](images/hash-puzzle.drawio.svg)
+![[hash-puzzle.drawio.svg]]
 
 If the target space were just 1% of the output space, a node would have to try around 100 nonces before getting lucky.
 
@@ -404,7 +404,7 @@ The probability that someone creates the next block is the fraction of the globa
 > [!info] Mining and miners
 > Mining is the process of solving hash puzzles. The nodes that do it are called miners. Miners compete all the time, independently, to solve hash puzzles. Once in a while, one of them gets lucky and finds a suitable nonce.
 
-Mining is what actually happens at step 3 of the consensus protocol (see [§2.2](#22-simplified-consensus)). The protocol in §2.2 is simplified precisely because it assumes that someone can pick a random node.
+Mining is what actually happens at step 3 of the consensus protocol (see [[#2.2. Simplified consensus|§2.2]]). The protocol in §2.2 is simplified precisely because it assumes that someone can pick a random node.
 
 In Bitcoin, miners hash the block header, which contains the Merkle root of the transactions. The long-term consensus chain is the valid chain with the most cumulative proof of work. It is usually the longest chain.
 

@@ -2,23 +2,23 @@
 
 ## Table of contents
 
-- [1. Data structure](#1-data-structure)
-    - [1.1. Hashing](#11-hashing)
-    - [1.2. Blocks](#12-blocks)
-    - [1.3. Chain of blocks](#13-chain-of-blocks)
-    - [1.4. Tamper evidence](#14-tamper-evidence)
-- [2. Proof of work](#2-proof-of-work)
-    - [2.1. Hash puzzles](#21-hash-puzzles)
-    - [2.2. Mining](#22-mining)
-    - [2.3. Difficulty](#23-difficulty)
-- [3. Implementation](#3-implementation)
-- [Licenses](#licenses)
+- [[#1. Data structure]]
+    - [[#1.1. Hashing]]
+    - [[#1.2. Blocks]]
+    - [[#1.3. Chain of blocks]]
+    - [[#1.4. Tamper evidence]]
+- [[#2. Proof of work]]
+    - [[#2.1. Hash puzzles]]
+    - [[#2.2. Mining]]
+    - [[#2.3. Difficulty]]
+- [[#3. Implementation]]
+- [[#Licenses]]
 
 ## 1. Data structure
 
 ### 1.1. Hashing
 
-Python computes [SHA-256](building-blocks.md#2-hash-functions) with the `hashlib` module, which is part of the standard library.
+Python computes [[building-blocks#2. Hash functions|SHA-256]] with the `hashlib` module, which is part of the standard library.
 
 Create a file called `toychain.py`. Write a function `sha256` that encodes `data` as UTF-8 (`str.encode`) and computes its SHA-256 hash (`hashlib.sha256`). The result is a hash object, whose method `hexdigest` returns the hash as a hexadecimal string. The function `sha256` returns this string.
 
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     main()
 ```
 
-If `sha256` is correct, it prints the same hash as in the [example](building-blocks.md#2-hash-functions) of hash functions
+If `sha256` is correct, it prints the same hash as in the [[building-blocks#2. Hash functions|example]] of hash functions
 
 ```
 === §1.1. Hashing ===
@@ -49,7 +49,7 @@ f55bd2cdfae7972827638f3691a5bc189199d7cff7188d5ead489afdea0e5403
 
 ### 1.2. Blocks
 
-A block has some data and a [hash pointer](building-blocks.md#3-hash-pointers) to the previous block, that is, the hash of the previous block. It also has its own hash, which the next block points to. For simplicity, consider the data as a string in place of the [Merkle tree of transactions](bitcoin.md#13-bitcoins-ledger).
+A block has some data and a [[building-blocks#3. Hash pointers|hash pointer]] to the previous block, that is, the hash of the previous block. It also has its own hash, which the next block points to. For simplicity, consider the data as a string in place of the [[bitcoin#1.3. Bitcoin's ledger|Merkle tree of transactions]].
 
 The first block of a chain is the genesis block. It has no previous block, so its previous hash is a string of 64 zeros.
 
@@ -106,7 +106,7 @@ ec141dc1 8c657dc5 Alice pays Bob 17 coins
 
 ### 1.3. Chain of blocks
 
-A chain starts with the genesis block. Each later block points to the previous one, as in a [tamper-evident log](building-blocks.md#31-tamper-evident-logs). The most recent block is the head.
+A chain starts with the genesis block. Each later block points to the previous one, as in a [[building-blocks#3.1. Tamper-evident logs|tamper-evident log]]. The most recent block is the head.
 
 Write a class `Blockchain` that keeps its blocks in the attribute `blocks`. The method `__str__` returns a readable representation of the chain for printing (`print`), with one block per line (`str`). The method `add` creates a new block (`Block`) that points to the hash of the last block and appends it to the list (`list.append`). The method `head` returns the hash of the last block.
 
@@ -152,7 +152,7 @@ if __name__ == "__main__":
     main()
 ```
 
-The data of the blocks are the payments of the [transaction-based ledger](bitcoin.md#12-transaction-based-ledger) example. If `add` and `__str__` are correct, it prints
+The data of the blocks are the payments of the [[bitcoin#1.2. Transaction-based ledger|transaction-based ledger]] example. If `add` and `__str__` are correct, it prints
 
 ```
 ...
@@ -171,7 +171,7 @@ For simplicity, consider a chain valid if
 - Every block, genesis included, has a hash equal to the one computed from its contents
 - Every block after the genesis block has a previous hash equal to the hash of the block before it
 
-In Bitcoin, nodes also check that all the transactions in a block are [valid](bitcoin.md#22-simplified-consensus).
+In Bitcoin, nodes also check that all the transactions in a block are [[bitcoin#2.2. Simplified consensus|valid]].
 
 Write the method `is_valid` of `Blockchain`. It iterates over the blocks together with their positions (`enumerate`), and for each block compares `hash` with the result of `compute_hash`. Unless the block is the genesis block, it also compares `previous_hash` with the hash of the block before it. It returns `False` as soon as a comparison fails, and `True` otherwise.
 
@@ -222,7 +222,7 @@ if __name__ == "__main__":
     main()
 ```
 
-The adversary [tampers with the data of a block](building-blocks.md#31-tamper-evident-logs), so the hash of block 1 no longer matches its data. Restoring the data makes the chain valid again. If `is_valid` is correct, it prints
+The adversary [[building-blocks#3.1. Tamper-evident logs|tampers with the data of a block]], so the hash of block 1 no longer matches its data. Restoring the data makes the chain valid again. If `is_valid` is correct, it prints
 
 ```
 ...
@@ -240,7 +240,7 @@ block[1]: restored data: Alice pays Bob 17 coins
 chain is valid: True
 ```
 
-Let us assume the adversary also tampers with the hash pointers, up to the [most recent block](building-blocks.md#31-tamper-evident-logs).
+Let us assume the adversary also tampers with the hash pointers, up to the [[building-blocks#3.1. Tamper-evident logs|most recent block]].
 
 Write a function `tamper` that replaces the data of the block at position `index`. Then, from that block to the last one (`range`, `len`), it points each block, unless it is the genesis block, to the hash of the block before it (`previous_hash`) and recomputes its hash (`compute_hash`).
 
@@ -307,7 +307,7 @@ head is unchanged: False
 
 ### 2.1. Hash puzzles
 
-Hash functions are [puzzle friendly](building-blocks.md#21-security-properties): there is no strategy better than trying one input after another until the hash meets the target.
+Hash functions are [[building-blocks#2.1. Security properties|puzzle friendly]]: there is no strategy better than trying one input after another until the hash meets the target.
 
 In Bitcoin, the block header hash, read as a number, must be smaller than a target. A smaller target makes the puzzle harder. A simplified way to make the target smaller is to require more leading zeros. Here, the difficulty is the number of zeros the hash must start with. For example, if you try `Fox 1`, `Fox 2`, and so on, the first hash that starts with `000` is for `Fox 11667`. The first hash that starts with `0000` is for `Fox 94388`.
 
@@ -358,7 +358,7 @@ difficulty 4, nonce: 94388
 
 ### 2.2. Mining
 
-To create a block, a node must find a nonce such that the hash of the block falls within the [target space](bitcoin.md#51-hash-puzzles). Here, the target space is the set of hashes that start with `difficulty` zeros. Each hexadecimal digit has 16 possible values, so the target space is $\frac{1}{16^{\text{difficulty}}}$ of the output space, and a node has to try around $16^{\text{difficulty}}$ nonces.
+To create a block, a node must find a nonce such that the hash of the block falls within the [[bitcoin#5.1. Hash puzzles|target space]]. Here, the target space is the set of hashes that start with `difficulty` zeros. Each hexadecimal digit has 16 possible values, so the target space is $\frac{1}{16^{\text{difficulty}}}$ of the output space, and a node has to try around $16^{\text{difficulty}}$ nonces.
 
 Add the attribute `nonce` to `Block`, and update `compute_hash` so that it joins the nonce (`str`), `previous_hash`, and `data`, in this order, as in $H(nonce \mid prev \mid TX_1 \mid \dots \mid TX_N)$. Update `__str__` so that it also returns the nonce, before the hashes. Write the method `mine`, which increases the nonce by 1 and recomputes the hash (`compute_hash`) until the hash starts with `difficulty` zeros (`str.startswith`).
 
@@ -422,7 +422,7 @@ block before mining: 0 00000000 da62e697 Genesis
 block after mining: 99062 00000000 00009b49 Genesis
 ```
 
-Add the attribute `difficulty` to `Blockchain`. Its default is 0, so the chain built in [§1.3](#13-chain-of-blocks) is still not mined when you run the program again. The constructor mines the genesis block, and the method `add` mines (`mine`) every new block before appending it. Update `is_valid` so it also rejects any block whose hash does not start with `difficulty` zeros.
+Add the attribute `difficulty` to `Blockchain`. Its default is 0, so the chain built in [[#1.3. Chain of blocks|§1.3]] is still not mined when you run the program again. The constructor mines the genesis block, and the method `add` mines (`mine`) every new block before appending it. Update `is_valid` so it also rejects any block whose hash does not start with `difficulty` zeros.
 
 ```python
 import hashlib
@@ -493,7 +493,7 @@ chain is valid: True
 
 Every additional zero makes the target space smaller, and mining slower on average.
 
-Measure how long it takes to build the chain of [§2.2](#22-mining) with difficulty from 1 to 5 (`range`). Take the time before and after (`time.perf_counter`) and print the difference rounded to 3 decimals (`round`).
+Measure how long it takes to build the chain of [[#2.2. Mining|§2.2]] with difficulty from 1 to 5 (`range`). Take the time before and after (`time.perf_counter`) and print the difference rounded to 3 decimals (`round`).
 
 ```python
 import hashlib
@@ -544,11 +544,11 @@ difficulty 5: 2.238 s
 > [!question] Try difficulty 6. How long would you expect it to take?
 
 > [!note]
-> Bitcoin keeps the target space such that the whole network, which computes around $10^{21}$ hashes per second, [creates a new block every 10 minutes](bitcoin.md#51-hash-puzzles) on average.
+> Bitcoin keeps the target space such that the whole network, which computes around $10^{21}$ hashes per second, [[bitcoin#5.1. Hash puzzles|creates a new block every 10 minutes]] on average.
 
 ## 3. Implementation
 
-A possible implementation is in [`code/toychain.py`](../code/toychain.py).
+A possible implementation is in [`code/toychain.py`](https://github.com/fglmtt/blockchain/blob/main/code/toychain.py).
 
 ## Licenses
 

@@ -2,26 +2,26 @@
 
 ## Table of contents
 
-- [1. Motivations](#1-motivations)
-    - [1.1. Ledgers](#11-ledgers)
-    - [1.2. Trusted third parties](#12-trusted-third-parties)
-    - [1.3. The double-spending problem](#13-the-double-spending-problem)
-    - [1.4. Nakamoto's ambition](#14-nakamotos-ambition)
-- [2. Hash functions](#2-hash-functions)
-    - [2.1. Security properties](#21-security-properties)
-- [3. Hash pointers](#3-hash-pointers)
-    - [3.1. Tamper-evident logs](#31-tamper-evident-logs)
-    - [3.2. Merkle trees](#32-merkle-trees)
-- [4. Digital signatures](#4-digital-signatures)
-    - [4.1. Public keys as identities](#41-public-keys-as-identities)
-    - [4.2. Sybil attacks](#42-sybil-attacks)
-- [5. Consensus](#5-consensus)
-    - [5.1. Motivating application](#51-motivating-application)
-    - [5.2. The consensus problem](#52-the-consensus-problem)
-    - [5.3. The state of the art before Bitcoin](#53-the-state-of-the-art-before-bitcoin)
-- [Glossary](#glossary)
-- [Bibliography](#bibliography)
-- [Licenses](#licenses)
+- [[#1. Motivations]]
+    - [[#1.1. Ledgers]]
+    - [[#1.2. Trusted third parties]]
+    - [[#1.3. The double-spending problem]]
+    - [[#1.4. Nakamoto's ambition]]
+- [[#2. Hash functions]]
+    - [[#2.1. Security properties]]
+- [[#3. Hash pointers]]
+    - [[#3.1. Tamper-evident logs]]
+    - [[#3.2. Merkle trees]]
+- [[#4. Digital signatures]]
+    - [[#4.1. Public keys as identities]]
+    - [[#4.2. Sybil attacks]]
+- [[#5. Consensus]]
+    - [[#5.1. Motivating application]]
+    - [[#5.2. The consensus problem]]
+    - [[#5.3. The state of the art before Bitcoin]]
+- [[#Glossary]]
+- [[#Bibliography]]
+- [[#Licenses]]
 
 ## 1. Motivations
 
@@ -51,7 +51,7 @@ For example, if Alice sends Bob USD 100, the ledger records
 
 Financial institutions act as trusted third parties to process electronic payments. These institutions
 
-- Prevent double spending (see [§1.3](#13-the-double-spending-problem))
+- Prevent double spending (see [[#1.3. The double-spending problem|§1.3]])
 - Are a single point of failure
 - Mediate disputes
     - Irreversible transactions are not really possible
@@ -79,7 +79,7 @@ Bitcoin was the first cryptocurrency to use a blockchain. But the ideas behind b
 
 Hash functions take any string as input, return a fixed-size string as output, and are fast to compute. For example, if $H$ is SHA-256
 
-![Hash function examples](images/hash-examples.drawio.svg)
+![[hash-examples.drawio.svg]]
 
 ### 2.1. Security properties
 
@@ -95,7 +95,7 @@ Therefore, if $H(x) = H(y)$, then it is safe to assume that $x = y$.
 > [!info] Hiding (simplified)
 > Given $H(x)$, it is infeasible to find $x$.
 
-![Hiding](images/hash-hiding.drawio.svg)
+![[hash-hiding.drawio.svg]]
 
 > [!warning]
 > Hiding holds only if $x$ is hard to guess. If $x$ comes from a small set of values, say `yes` or `no`, anyone can hash every value and compare the results with $H(x)$.
@@ -107,7 +107,7 @@ Therefore, if $H(x) = H(y)$, then it is safe to assume that $x = y$.
 
 Suppose you need an $x$ whose $H(x)$ meets some target. For example, $H(x)$ must start with `000`. The only way is to try one input after another until one works. Trying `Fox 1`, `Fox 2`, and so on, the first hash that starts with `000` comes from `Fox 11667`
 
-![Puzzle friendliness](images/puzzle-friendliness.drawio.svg)
+![[puzzle-friendliness.drawio.svg]]
 
 ## 3. Hash pointers
 
@@ -128,13 +128,13 @@ Just like a regular linked list, we can build a list of blocks, where each block
 
 If we just remember the head of this data structure, we can detect any change an adversary might make in earlier blocks
 
-![Hash chain](images/hash-chain.drawio.svg)
+![[hash-chain.drawio.svg]]
 
 ---
 
 Let us assume an adversary tampers with the data of a block
 
-![Tampering with the data of a block](images/hash-chain-tampering-1.drawio.svg)
+![[hash-chain-tampering-1.drawio.svg]]
 
 The hash of the data will be different. Since $H$ is collision-resistant, we can detect that someone changed something.
 
@@ -142,7 +142,7 @@ The hash of the data will be different. Since $H$ is collision-resistant, we can
 
 Let us assume the adversary also tampers with the hash pointer of the next block to reflect the change in the previous block
 
-![Tampering with the next hash pointer](images/hash-chain-tampering-2.drawio.svg)
+![[hash-chain-tampering-2.drawio.svg]]
 
 Again, we can detect that something is not as expected from the hash pointer of the next block.
 
@@ -150,7 +150,7 @@ Again, we can detect that something is not as expected from the hash pointer of 
 
 Let us assume the adversary keeps going, up to the most recent block
 
-![Tampering up to the most recent block](images/hash-chain-tampering-3.drawio.svg)
+![[hash-chain-tampering-3.drawio.svg]]
 
 We can detect that something is not as expected from the head. The adversary cannot tamper with it because it is what we remembered in the first place.
 
@@ -167,13 +167,13 @@ Merkle trees are named after Ralph Merkle, who invented them. They have the foll
 
 ---
 
-![Merkle tree](images/merkle-tree.drawio.svg)
+![[merkle-tree.drawio.svg]]
 
 ---
 
 Suppose someone wants to prove that a data block is in the tree. We just remember the head, as in the previous example. Then, they only need to send us the data block and the sibling hashes along the path to the root
 
-![Membership proof](images/merkle-proof.drawio.svg)
+![[merkle-proof.drawio.svg]]
 
 With 8 data blocks, the proof needs 3 sibling hashes. In general, with $n$ data blocks, it needs about $\log_2 n$ hashes.
 
@@ -181,13 +181,13 @@ With 8 data blocks, the proof needs 3 sibling hashes. In general, with $n$ data 
 
 In a sorted Merkle tree, the data blocks are kept in an agreed order, for example in numeric order
 
-![Sorted Merkle tree](images/merkle-sorted.drawio.svg)
+![[merkle-sorted.drawio.svg]]
 
 ---
 
 To prove that a data block is not in the tree, show the paths to the data blocks just before and just after it. For example, to prove that 20 is not in the tree, show the paths to 19 and 25
 
-![Non-membership proof](images/merkle-nonmembership.drawio.svg)
+![[merkle-nonmembership.drawio.svg]]
 
 ## 4. Digital signatures
 
@@ -248,7 +248,7 @@ To speak for `pk`, you must know `sk`. Who controls `sk` controls the identity.
 
 ### 4.2. Sybil attacks
 
-In peer-to-peer systems, there is no central authority to give identities to nodes. Creating an identity just takes a call to `generate_keys` (see [§4](#4-digital-signatures)), which is free, fast, and requires no permission.
+In peer-to-peer systems, there is no central authority to give identities to nodes. Creating an identity just takes a call to `generate_keys` (see [[#4. Digital signatures|§4]]), which is free, fast, and requires no permission.
 
 > [!warning]
 > Users can create as many identities as they want.
@@ -303,21 +303,21 @@ Nodes that are not correct might be faulty or even malicious.
 > [!example]
 > There are 3 correct nodes in the system, and they have already agreed on a distributed data structure
 
-![Nodes that already agreed on a data structure](images/consensus-1.drawio.svg)
+![[consensus-1.drawio.svg]]
 
 ---
 
 > [!example]
 > Then, $N_1$, $N_2$, and $N_3$ propose a value, broadcasting it to the others
 
-![Nodes proposing a value](images/consensus-2.drawio.svg)
+![[consensus-2.drawio.svg]]
 
 ---
 
 > [!example]
 > The nodes agree on $y$, which becomes $V_5$
 
-![Nodes that agreed on one of the proposed values](images/consensus-3.drawio.svg)
+![[consensus-3.drawio.svg]]
 
 ---
 
